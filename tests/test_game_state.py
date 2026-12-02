@@ -47,6 +47,8 @@ class GameStateTests(unittest.TestCase):
         state=GameState(cols,stock=[c("A","clubs"),c("2","hearts")],draw_count=1)
         after=state.apply({"type":"draw_stock","count":1})
         self.assertEqual(after.waste[-1].rank,"A")
+        with self.assertRaises(StateError): after.apply({"type":"recycle_waste"})
+        after=after.apply({"type":"draw_stock","count":1})
         recycled=after.apply({"type":"recycle_waste"})
         self.assertEqual(recycled.stock[0].rank,"A")
         self.assertFalse(recycled.waste)

@@ -153,11 +153,13 @@ class GameState:
         elif typ=="waste_to_foundation":
             c=w.pop(); f[c["suit"]].append(c)
         elif typ=="draw_stock":
+            if not s: raise StateError("Cannot draw from an empty stock")
             n=min(self.draw_count,len(s))
             drawn=s[:n]; del s[:n]
             # For draw-3, waste top is the last card drawn.
             w.extend(drawn)
         elif typ=="recycle_waste":
+            if s or not w: raise StateError("Recycle requires an empty stock and a non-empty waste")
             s.extend(w); w.clear()
         else: raise StateError(f"Unknown move type: {typ}")
         return GameState(t,f,s,w,self.draw_count)
