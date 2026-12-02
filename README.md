@@ -48,20 +48,3 @@ python -m unittest discover -s tests -v
 Important: this is a rule/state layer, not yet an autonomous solver. The screenshot
 recognizer must first produce a manually verified state JSON. Stock draw order should
 be calibrated against the target game's exact draw/recycle behavior.
-
-
-## Pipeline: screenshot -> state -> winning-sequence search
-
-```bash
-python -m pip install -r requirements-vision.txt
-python solver/solve_screenshot.py docs/reference-screenshots/screen-05.jpg --allow-review
-python solver/search.py docs/sample-state.json        # fully known state -> full solution
-python -m unittest discover -s tests -v               # 31 tests
-python scripts/build_glyph_templates.py               # rebuild vision/templates.npz from docs/labels
-python scripts/make_icon.py                           # needs Pillow (requirements-dev.txt)
-```
-
-Layout: `vision/` (reader, glyph templates), `solver/` (game_state, bridge, search, executor_support,
-android_api), `android/` (Gradle + Kotlin module, icon; unbuilt), `docs/labels/` (manual labels).
-See README_AR.md for measured accuracy and known limits. The Android CI is intentionally not enabled
-because that module has not been built yet.
